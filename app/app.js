@@ -13,7 +13,6 @@ const Item = mongoose.model(
 
 const app = express();
 app.use(express.json());
-app.use('/ui', express.static(__dirname + '/public'));
 
 app.get('/', (req, res) => {
   res.send('App is running');
