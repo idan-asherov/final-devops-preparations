@@ -1,0 +1,18 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Show repository') {
+            steps {
+                sh 'ls -la'
+                sh 'ls -la app'
+            }
+        }
+
+        stage('Show last commits') {
+            steps {
+                sh 'git log --oneline -3'
+            }
+        }
+    }
+}
