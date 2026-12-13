@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>פרויקט סיום</title>
+  <style>
+    body { font-family: sans-serif; max-width: 480px; margin: 40px auto; padding: 0 16px; }
+    li { padding: 8px 0; border-bottom: 1px solid #ddd; }
+  </style>
+</head>
+<body>
+  <h1>פרויקט סיום</h1>
+  <p>מסד הנתונים: <strong id="status">בודק...</strong></p>
+  <h2>פריטים</h2>
+  <ul id="items"></ul>
+  <button id="refresh">רענון</button>
+
+  <script>
+    async function load() {
+      const status = document.getElementById('status');
+      const list = document.getElementById('items');
+      try {
+        const health = await (await fetch('/health')).json();
+        status.textContent = health.db === 'connected' ? 'מחובר ✅' : 'מנותק ❌';
+
+        const res = await fetch('/items');
+        if (!res.ok) throw new Error(res.status);
+        const items = await res.json();
+
+        list.replaceChildren();
+        for (const item of items.length ? items : [{ name: 'אין פריטים' }]) {
+          const li = document.createElement('li');
+          li.textContent = item.name;
+          list.appendChild(li);
+        }
+      } catch (err) {
+        status.textContent = 'שגיאה בטעינה ❌';
+        list.replaceChildren();
+      }
+    }
+    document.getElementById('refresh').addEventListener('click', load);
+    load();
+  </script>
+</body>
+</html>
