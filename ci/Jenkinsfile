@@ -18,10 +18,20 @@ pipeline {
             }
         }
 
-        stage('List images') {
+        stage('Push images') {
             steps {
-                sh 'docker images "$REGISTRY_USER/*"'
+                withCredentials([usernamePassword(credentialsId: 'dockerhub', usernameVariable: 'DH_USER', passwordVariable: 'DH_TOKEN')]) {
+                    sh 'echo "$DH_TOKEN" | docker login -u "$DH_USER" --password-stdin'
+                    sh 'docker push $REGISTRY_USER/final-backend:$BUILD_NUMBER'
+                    sh 'docker push $REGISTRY_USER/final-frontend:$BUILD_NUMBER'
+                }
             }
+        }
+    }
+
+    post {
+        always {
+            sh 'docker logout || true'
         }
     }
 }
