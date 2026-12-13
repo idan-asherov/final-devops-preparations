@@ -15,6 +15,8 @@ FINAL-DEV/
 ├── ansible/
 │   └── Readme.md
 ├── app/
+│   ├── backend/
+│   ├── frontend/
 │   └── Readme.md
 ├── ci/
 │   └── Readme.md
@@ -37,7 +39,7 @@ FINAL-DEV/
 ### Folder Responsibilities
 
 **`app/` – Application**
-Contains the application source code, business logic, dependencies, and application-specific configuration. Application development and application-level tests belong here.
+Contains the application source code, business logic, dependencies, and application-specific configuration. Application development and application-level tests belong here. The backend subfolder holds the server, and the frontend subfolder holds the web page and nginx.
 
 **`ci/` – Continuous Integration and Delivery**
 Contains CI/CD pipeline definitions and automation responsible for building, testing, validating, and preparing application or infrastructure deployments.
