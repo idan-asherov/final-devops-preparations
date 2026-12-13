@@ -1,17 +1,26 @@
 pipeline {
     agent any
 
+    environment {
+        REGISTRY_USER = 'idanasherov'
+    }
+
     stages {
-        stage('Show repository') {
+        stage('Build backend image') {
             steps {
-                sh 'ls -la'
-                sh 'ls -la app'
+                sh 'docker build -t $REGISTRY_USER/final-backend:$BUILD_NUMBER app/backend'
             }
         }
 
-        stage('Show last commits') {
+        stage('Build frontend image') {
             steps {
-                sh 'git log --oneline -3'
+                sh 'docker build -t $REGISTRY_USER/final-frontend:$BUILD_NUMBER app/frontend'
+            }
+        }
+
+        stage('List images') {
+            steps {
+                sh 'docker images "$REGISTRY_USER/*"'
             }
         }
     }
