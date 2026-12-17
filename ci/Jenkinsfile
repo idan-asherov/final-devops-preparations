@@ -19,6 +19,13 @@ pipeline {
             }
         }
 
+        stage('Test') {
+            steps {
+                sh 'docker run --rm $REGISTRY_USER/final-backend:$BUILD_NUMBER node --check app.js'
+                sh 'docker run --rm --add-host app:127.0.0.1 $REGISTRY_USER/final-frontend:$BUILD_NUMBER nginx -t'
+            }
+        }
+
         stage('Push images') {
             steps {
                 withCredentials([usernamePassword(credentialsId: 'dockerhub', usernameVariable: 'DH_USER', passwordVariable: 'DH_TOKEN')]) {
